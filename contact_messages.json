@@ -1,0 +1,38 @@
+[
+    {
+        "refId": "TF-CNT-2026-40604",
+        "timestamp": "2026-08-26T16:11:48+02:00",
+        "name": "neodayan",
+        "email": "neodayan88@gmail.com",
+        "phone": "919840068521",
+        "company": "Not specified",
+        "inquiryType": "Hiring Talent \/ Employer Staffing",
+        "subject": "engineer",
+        "message": "hi this is a test message",
+        "status": "New"
+    },
+    {
+        "refId": "TF-CNT-2026-14166",
+        "timestamp": "2026-08-26T16:03:13+02:00",
+        "name": "neodayan",
+        "email": "neodayan88@gmail.com",
+        "phone": "919840068521",
+        "company": "Not specified",
+        "inquiryType": "Candidate \/ Job Seeker Inquiry",
+        "subject": "engineer",
+        "message": "sir please give me  details of your site.",
+        "status": "New"
+    },
+    {
+        "refId": "TF-CNT-2026-36245",
+        "timestamp": "2026-08-26T15:58:35+02:00",
+        "name": "John Developer",
+        "email": "john.dev.test@example.com",
+        "phone": "+1 (555) 234-5678",
+        "company": "Tech Horizons Inc.",
+        "inquiryType": "Hiring Talent \/ Employer Staffing",
+        "subject": "Staffing for Senior Full-Stack Engineers",
+        "message": "Hello TalentForge team, We are looking to hire 5 Senior Engineers over the next quarter. Please send us your staffing terms and candidate pipeline availability.",
+        "status": "New"
+    }
+]

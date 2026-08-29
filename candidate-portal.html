@@ -1,0 +1,1471 @@
+<!doctype html>
+<html lang="en-US">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Candidate Management & Recruitment Portal - Admin Dashboard</title>
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Google Fonts & Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Theme & Portal Stylesheets -->
+    <link rel="stylesheet" href="wp-content/themes/recrute/assets/css/bootstrap.css?ver=6.9.5" />
+    <link rel="stylesheet" href="wp-content/themes/recrute/assets/css/candidate-portal.css" />
+    <link rel="stylesheet" href="wp-content/themes/recrute/assets/css/talentforge-nav.css" />
+
+    <style>
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Figtree', sans-serif;
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        .admin-top-nav {
+            background: #0f172a;
+            color: #fff;
+            padding: 14px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .admin-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .admin-brand img {
+            max-height: 38px;
+            filter: brightness(0) invert(1);
+        }
+
+        .admin-brand span {
+            font-size: 13px;
+            background: #4f46e5;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .admin-nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-left: 20px;
+            transition: color 0.2s;
+        }
+
+        .admin-nav-links a:hover,
+        .admin-nav-links a.active {
+            color: #ffffff;
+        }
+
+        /* Login Screen Overlay */
+        #adminAuthGate {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            overflow-y: auto;
+        }
+
+        .auth-card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 440px;
+            padding: 36px 32px;
+            text-align: center;
+            animation: authScaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            margin: auto;
+        }
+
+        @keyframes authScaleIn {
+            from { opacity: 0; transform: scale(0.92) translateY(15px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .auth-logo {
+            max-height: 48px;
+            margin-bottom: 20px;
+        }
+
+        .auth-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #e0e7ff;
+            color: #4338ca;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+        }
+
+        .auth-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .auth-subtitle {
+            font-size: 13.5px;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .auth-input-group {
+            margin-bottom: 18px;
+            text-align: left;
+            position: relative;
+        }
+
+        .auth-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 12px 16px 12px 42px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14.5px;
+            outline: none;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .auth-input:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+        }
+
+        .auth-icon {
+            position: absolute;
+            left: 15px;
+            top: 38px;
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        .auth-toggle-pwd {
+            position: absolute;
+            right: 14px;
+            top: 38px;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .auth-btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+            transition: all 0.25s;
+            margin-top: 8px;
+        }
+
+        .auth-btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.5);
+        }
+
+        .auth-error-msg {
+            display: none;
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            text-align: left;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .auth-error-msg.active {
+            display: flex;
+        }
+
+        .auth-hint-box {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #64748b;
+            text-align: left;
+        }
+
+        /* Modal Overlay Robust Visibility */
+        .admin-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 100000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .admin-modal-overlay.active {
+            display: flex !important;
+        }
+
+        .admin-modal-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 860px;
+            max-height: 92vh;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.94); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .btn-view-candidate {
+            cursor: pointer !important;
+            transition: all 0.2s ease;
+        }
+
+        .btn-view-candidate:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.35);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================================================
+         ADMIN PASSWORD PROTECTION GATE
+         ========================================================================= -->
+    <div id="adminAuthGate">
+        <div class="auth-card">
+            <div class="mb-3 d-flex justify-content-center">
+                <a class="tf-logo-wrap" href="index.html" style="color:#06284d;">
+                    <div class="tf-mark"><span>TF</span></div>
+                    <span class="tf-logo-name" style="color:#06284d;">Talent<b>Forge</b></span>
+                </a>
+            </div>
+            
+            <div>
+                <span class="auth-badge"><i class="fa-solid fa-shield-halved"></i> Protected Portal</span>
+            </div>
+            
+            <!-- Card Header -->
+            <h3 class="auth-title" id="authCardTitle">Recruiter Admin Login</h3>
+            <p class="auth-subtitle" id="authCardSubtitle">Enter your authorized administrative credentials to access the candidate database.</p>
+
+            <div id="authError" class="auth-error-msg">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span id="authErrorText">Invalid username or password.</span>
+            </div>
+
+            <!-- View 1: Main Login Form -->
+            <form id="adminLoginForm" autocomplete="off">
+                <div class="auth-input-group">
+                    <label class="auth-label" for="adminUsername">Username</label>
+                    <i class="fa-solid fa-user auth-icon"></i>
+                    <input type="text" id="adminUsername" class="auth-input" value="admin" placeholder="Enter admin username" required>
+                </div>
+
+                <div class="auth-input-group">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <label class="auth-label" for="adminPassword" style="margin-bottom:0;">Password</label>
+                        <a href="javascript:void(0)" id="btnShowForgotModal" style="font-size:12px; color:#ff6508; font-weight:600; text-decoration:none;">Forgot Password?</a>
+                    </div>
+                    <i class="fa-solid fa-lock auth-icon" style="top:36px;"></i>
+                    <input type="password" id="adminPassword" class="auth-input" placeholder="Enter password" required autofocus>
+                    <i class="fa-solid fa-eye auth-toggle-pwd" id="btnTogglePassword" style="top:36px;" title="Show/Hide password"></i>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                    <label style="font-size:13px; color:#475569; display:flex; align-items:center; gap:6px; cursor:pointer;">
+                        <input type="checkbox" id="authRemember" checked style="accent-color:#ff6508;"> Remember session
+                    </label>
+                </div>
+
+                <button type="submit" class="auth-btn-submit" id="btnAuthSubmit" style="background: linear-gradient(135deg, #ff6508 0%, #ff8a18 100%);">
+                    <i class="fa-solid fa-arrow-right-to-bracket me-1"></i> Access Admin Dashboard
+                </button>
+            </form>
+
+            <!-- View 2: Forgot Password / Reset Form (Standalone View) -->
+            <div id="authRecoveryBox" style="display:none; text-align:left;">
+                <div id="recoveryAlert" style="display:none; padding:10px 14px; border-radius:8px; font-size:13px; margin-bottom:16px;"></div>
+
+                <form id="adminResetPasswordForm">
+                    <div style="margin-bottom:14px;">
+                        <label style="font-size:12.5px; font-weight:700; color:#334155; display:block; margin-bottom:4px;">Master Security Key or Admin Email</label>
+                        <input type="text" id="inputRecoveryKey" class="auth-input" style="padding-left:14px;" placeholder="Enter Master Security Key or Admin Email" required>
+                    </div>
+
+                    <div style="margin-bottom:14px;">
+                        <label style="font-size:12.5px; font-weight:700; color:#334155; display:block; margin-bottom:4px;">New Password</label>
+                        <input type="password" id="inputNewAdminPassword" class="auth-input" style="padding-left:14px;" placeholder="Enter new password" required>
+                    </div>
+
+                    <div style="margin-bottom:18px;">
+                        <label style="font-size:12.5px; font-weight:700; color:#334155; display:block; margin-bottom:4px;">Confirm New Password</label>
+                        <input type="password" id="inputConfirmNewPassword" class="auth-input" style="padding-left:14px;" placeholder="Confirm new password" required>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary btn-sm flex-fill" style="background:#ff6508; border:none; padding:11px; font-weight:700; border-radius:8px;">
+                            <i class="fa-solid fa-check me-1"></i> Save New Password
+                        </button>
+                        <button type="button" id="btnCancelRecovery" class="btn btn-light btn-sm" style="border:1px solid #cbd5e1; padding:11px 16px; border-radius:8px;">
+                            Back to Login
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         TOP ADMIN NAVIGATION BAR
+         ========================================================================= -->
+    <div class="admin-top-nav">
+        <div class="container-fluid px-4">
+            <div class="d-flex align-items-center justify-content-between">
+                <a href="index.html" class="tf-logo-wrap" style="text-decoration:none;">
+                    <div class="tf-mark"><span>TF</span></div>
+                    <span class="tf-logo-name" style="color:#fff;">Talent<b>Forge</b> <span style="font-size:11px; background:#ff6508; color:#fff; padding:2px 7px; border-radius:6px; margin-left:4px; text-transform:uppercase; font-weight:700;">Admin</span></span>
+                </a>
+                <div class="admin-nav-links d-flex align-items-center">
+                    <a href="submit-cv.html" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square me-1"></i> Public CV Form</a>
+                    <a href="about.html"><i class="fa-solid fa-circle-info me-1"></i> About Us</a>
+                    <a href="career.html"><i class="fa-solid fa-briefcase me-1"></i> Careers</a>
+                    <a href="contact-us.html"><i class="fa-solid fa-envelope me-1"></i> Contact Us</a>
+                    <a href="index.html"><i class="fa-solid fa-globe me-1"></i> Website</a>
+                    <button type="button" id="btnViewEmailLogs" class="btn btn-sm ms-2" style="background:linear-gradient(135deg,#ff6508,#ff8a18);color:#fff;border:none;border-radius:6px;font-weight:700;font-size:12.5px;">
+                        <i class="fa-solid fa-envelope-open-text me-1"></i> Email Logs
+                    </button>
+                    <button type="button" id="btnAdminLogout" class="btn btn-sm btn-outline-light ms-2" style="border-radius:6px; font-weight:600; font-size:12.5px;">
+                        <i class="fa-solid fa-right-from-bracket me-1"></i> Log Out
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         MAIN DASHBOARD BODY
+         ========================================================================= -->
+    <div class="admin-portal-wrapper">
+        <div class="container-fluid px-4">
+
+            <!-- Page Title & Actions -->
+            <div class="admin-header-bar">
+                <div class="admin-header-title">
+                    <h2><i class="fa-solid fa-users-viewfinder text-primary me-2"></i> Candidate Management Dashboard</h2>
+                    <p>Track, filter, review, and contact candidates submitted through the CV Application Portal.</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" id="btnExportCSV" class="btn btn-outline-dark" style="border-radius:8px; font-weight:600; font-size:13.5px; background:#fff;">
+                        <i class="fa-solid fa-file-csv me-1 text-success"></i> Export to CSV
+                    </button>
+                    <a href="submit-cv.html" target="_blank" class="btn btn-primary" style="background:#4f46e5; border:none; border-radius:8px; font-weight:600; font-size:13.5px;">
+                        <i class="fa-solid fa-plus me-1"></i> New Candidate Application
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recruitment Statistics Cards -->
+            <div class="admin-stats-grid">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-info">
+                        <h6>Total Candidates</h6>
+                        <h3 id="statTotal">0</h3>
+                    </div>
+                    <div class="admin-stat-icon card-total">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-info">
+                        <h6>New Applications</h6>
+                        <h3 id="statNew">0</h3>
+                    </div>
+                    <div class="admin-stat-icon card-new">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-info">
+                        <h6>Under Review</h6>
+                        <h3 id="statReview">0</h3>
+                    </div>
+                    <div class="admin-stat-icon card-review">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-info">
+                        <h6>Shortlisted</h6>
+                        <h3 id="statShortlist">0</h3>
+                    </div>
+                    <div class="admin-stat-icon card-shortlist">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-info">
+                        <h6>Interviews</h6>
+                        <h3 id="statInterview">0</h3>
+                    </div>
+                    <div class="admin-stat-icon card-interview">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-info">
+                        <h6>Selected</h6>
+                        <h3 id="statSelected">0</h3>
+                    </div>
+                    <div class="admin-stat-icon card-selected">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-info">
+                        <h6>Placed</h6>
+                        <h3 id="statPlaced">0</h3>
+                    </div>
+                    <div class="admin-stat-icon card-placed">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="admin-stat-info">
+                        <h6>Rejected</h6>
+                        <h3 id="statRejected">0</h3>
+                    </div>
+                    <div class="admin-stat-icon card-rejected">
+                        <i class="fa-solid fa-ban"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search, Filter & Sorting Bar -->
+            <div class="admin-filter-bar">
+                <div class="admin-search-input">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="adminSearchInput" placeholder="Search by Candidate Name, ID, Email, Role, or Skill...">
+                </div>
+
+                <select id="filterStatus" class="admin-filter-select">
+                    <option value="">All Statuses</option>
+                    <option value="New">New</option>
+                    <option value="Under Review">Under Review</option>
+                    <option value="Shortlisted">Shortlisted</option>
+                    <option value="Interview Scheduled">Interview Scheduled</option>
+                    <option value="Selected">Selected</option>
+                    <option value="Placed">Placed</option>
+                    <option value="Rejected">Rejected</option>
+                    <option value="On Hold">On Hold</option>
+                </select>
+
+                <select id="filterCategory" class="admin-filter-select">
+                    <option value="">All Job Categories</option>
+                    <option value="Accounting & Finance">Accounting & Finance</option>
+                    <option value="IT & Software">IT & Software</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Construction">Construction</option>
+                    <option value="Sales & Marketing">Sales & Marketing</option>
+                    <option value="HR & Administration">HR & Administration</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Banking">Banking</option>
+                </select>
+
+                <select id="filterExperience" class="admin-filter-select">
+                    <option value="">All Experience Levels</option>
+                    <option value="Fresher">Fresher</option>
+                    <option value="Less than 1 year">Less than 1 year</option>
+                    <option value="1–2 years">1–2 years</option>
+                    <option value="3–5 years">3–5 years</option>
+                    <option value="5–10 years">5–10 years</option>
+                    <option value="10+ years">10+ years</option>
+                </select>
+
+                <select id="sortCandidates" class="admin-filter-select">
+                    <option value="newest">Sort: Newest First</option>
+                    <option value="oldest">Sort: Oldest First</option>
+                    <option value="name">Sort: Candidate Name</option>
+                </select>
+            </div>
+
+            <!-- Candidates Data Table -->
+            <div class="admin-table-card">
+                <div class="d-block d-md-none text-muted" style="font-size:11.5px; padding:8px 14px; background:#f8fafc; border-bottom:1px solid #e2e8f0;">
+                    <i class="fa-solid fa-arrows-left-right text-primary me-1"></i> Swipe horizontally to view all candidate details & action buttons
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Candidate ID</th>
+                                <th>Candidate Info</th>
+                                <th>Target Role & Sector</th>
+                                <th>Experience</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Date Applied</th>
+                                <th style="text-align: right;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="candidateTableBody">
+                            <!-- Populated dynamically by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         EMAIL DISPATCH LOGS PANEL
+         ========================================================================= -->
+    <div id="emailLogsPanel" style="display:none; position:fixed; inset:0; z-index:9990; background:rgba(10,10,20,0.85); backdrop-filter:blur(6px); overflow-y:auto;">
+        <div style="max-width:960px; margin:40px auto; padding:0 20px 60px;">
+            <div style="background:#1e293b; border-radius:16px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.08);">
+                <!-- Panel Header -->
+                <div style="background:linear-gradient(135deg,#1a1a2e,#0f3460); padding:28px 32px; display:flex; align-items:center; justify-content:space-between;">
+                    <div>
+                        <div style="color:#e2a72e; font-size:11px; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px;">Admin Tools</div>
+                        <h3 style="color:#fff; font-size:20px; font-weight:700; margin:0;"><i class="fa-solid fa-envelope-open-text me-2" style="color:#e2a72e;"></i>Email Dispatch Logs</h3>
+                        <p style="color:rgba(255,255,255,0.5); font-size:13px; margin:4px 0 0;">All candidate confirmation and admin notification emails logged below.</p>
+                    </div>
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <button id="btnClearLogs" onclick="clearEmailLogs()" style="background:rgba(239,68,68,0.15); color:#ef4444; border:1px solid rgba(239,68,68,0.3); border-radius:8px; padding:8px 16px; font-size:12.5px; font-weight:600; cursor:pointer;">
+                            <i class="fa-solid fa-trash me-1"></i> Clear All
+                        </button>
+                        <button id="btnRefreshLogs" onclick="loadEmailLogs()" style="background:rgba(226,167,46,0.15); color:#e2a72e; border:1px solid rgba(226,167,46,0.3); border-radius:8px; padding:8px 16px; font-size:12.5px; font-weight:600; cursor:pointer;">
+                            <i class="fa-solid fa-rotate-right me-1"></i> Refresh
+                        </button>
+                        <button onclick="closeEmailLogs()" style="background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.15); border-radius:8px; padding:8px 16px; font-size:12.5px; font-weight:600; cursor:pointer;">
+                            <i class="fa-solid fa-xmark me-1"></i> Close
+                        </button>
+                    </div>
+                </div>
+                <!-- Summary Bar -->
+                <div id="emailLogsSummary" style="background:#0f172a; padding:14px 32px; border-bottom:1px solid rgba(255,255,255,0.06); font-size:13px; color:#64748b;">Loading logs...</div>
+                <!-- Log Entries -->
+                <div id="emailLogsContent" style="padding:24px 32px;">
+                    <div style="text-align:center; color:#64748b; padding:40px;"><i class="fa-solid fa-circle-notch fa-spin me-2"></i> Loading email logs...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         EMAIL PREVIEW MODAL
+         ========================================================================= -->
+    <div id="emailPreviewModal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.75); backdrop-filter:blur(4px); overflow-y:auto;">
+        <div style="max-width:700px; margin:30px auto; padding:0 16px 50px;">
+            <div style="background:#1e293b; border-radius:14px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.1);">
+                <div style="background:#0f172a; padding:18px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.07);">
+                    <div>
+                        <div id="emailPreviewLabel" style="color:#e2a72e; font-size:11px; letter-spacing:2px; text-transform:uppercase; margin-bottom:4px;">Email Preview</div>
+                        <div id="emailPreviewSubject" style="color:#f1f5f9; font-size:14px; font-weight:600;">Subject</div>
+                    </div>
+                    <button onclick="closeEmailPreview()" style="background:rgba(255,255,255,0.1); color:#fff; border:none; border-radius:8px; padding:8px 14px; font-size:13px; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div style="background:#fff; border-radius:0 0 14px 14px; overflow:hidden;">
+                    <iframe id="emailPreviewFrame" style="width:100%; height:600px; border:none;" title="Email Preview"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         CANDIDATE DETAIL & RECRUITER NOTES MODAL
+         ========================================================================= -->
+    <div class="admin-modal-overlay" id="candidateModalOverlay">
+        <div class="admin-modal-box">
+            <div class="admin-modal-header">
+                <div class="d-flex align-items-center gap-3">
+                    <div style="width:46px; height:46px; border-radius:50%; background:#4f46e5; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; color:#fff;" id="modalAvatar">
+                        AW
+                    </div>
+                    <div>
+                        <h4 style="margin:0; font-size:18px; font-weight:800; color:#fff;" id="modalCandidateName">Candidate Name</h4>
+                        <span style="font-size:13px; color:#94a3b8;"><span id="modalCandidateRole">Role</span> &bull; Ref: <strong id="modalCandidateID" style="color:#818cf8;">MM-2026-XXXXX</strong></span>
+                    </div>
+                </div>
+                <button type="button" id="btnCloseModal" style="background:transparent; border:none; color:#cbd5e1; font-size:22px; cursor:pointer;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="admin-modal-body">
+                <!-- Status & Quick Contact Strip -->
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:16px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+                    <div class="d-flex align-items-center gap-2">
+                        <label style="font-size:13px; font-weight:700; color:#475569; margin:0;">Application Status:</label>
+                        <select id="modalStatusSelect" class="form-select form-select-sm" style="width:auto; font-weight:700; border-radius:6px; border-color:#cbd5e1;">
+                            <option value="New">New</option>
+                            <option value="Under Review">Under Review</option>
+                            <option value="Shortlisted">Shortlisted</option>
+                            <option value="Interview Scheduled">Interview Scheduled</option>
+                            <option value="Selected">Selected</option>
+                            <option value="Placed">Placed</option>
+                            <option value="Rejected">Rejected</option>
+                            <option value="On Hold">On Hold</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2 flex-wrap">
+                        <a href="#" id="btnModalEmail" class="admin-comm-btn btn-email" target="_blank"><i class="fa-solid fa-envelope"></i> Email</a>
+                        <a href="#" id="btnModalWhatsApp" class="admin-comm-btn btn-whatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                        <a href="#" id="btnModalCall" class="admin-comm-btn btn-call"><i class="fa-solid fa-phone"></i> Call</a>
+                        <button type="button" id="btnModalDownloadCV" class="admin-comm-btn btn-cv"><i class="fa-solid fa-file-arrow-down"></i> Download CV</button>
+                    </div>
+                </div>
+
+                <!-- 2-Column Info Grid -->
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:16px; height:100%;">
+                            <h6 style="font-size:14px; font-weight:700; color:#0f172a; margin-bottom:12px; border-bottom:1px solid #f1f5f9; padding-bottom:8px;">
+                                <i class="fa-solid fa-id-card text-primary me-2"></i> Contact & Location
+                            </h6>
+                            <p style="font-size:13.5px; margin-bottom:6px;"><strong>Email:</strong> <span id="modalEmail">—</span></p>
+                            <p style="font-size:13.5px; margin-bottom:6px;"><strong>Phone:</strong> <span id="modalPhone">—</span></p>
+                            <p style="font-size:13.5px; margin-bottom:6px;"><strong>Location:</strong> <span id="modalLocation">—</span></p>
+                            <p style="font-size:13.5px; margin-bottom:0;"><strong>Relocation:</strong> <span id="modalRelocate">—</span></p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:16px; height:100%;">
+                            <h6 style="font-size:14px; font-weight:700; color:#0f172a; margin-bottom:12px; border-bottom:1px solid #f1f5f9; padding-bottom:8px;">
+                                <i class="fa-solid fa-briefcase text-primary me-2"></i> Employment & Role
+                            </h6>
+                            <p style="font-size:13.5px; margin-bottom:6px;"><strong>Total Experience:</strong> <span id="modalExperience">—</span></p>
+                            <p style="font-size:13.5px; margin-bottom:6px;"><strong>Current Company:</strong> <span id="modalCompany">—</span></p>
+                            <p style="font-size:13.5px; margin-bottom:6px;"><strong>Notice Period:</strong> <span id="modalNotice">—</span></p>
+                            <p style="font-size:13.5px; margin-bottom:0;"><strong>Salary (Curr &rarr; Exp):</strong> <span id="modalSalary">—</span></p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:16px; height:100%;">
+                            <h6 style="font-size:14px; font-weight:700; color:#0f172a; margin-bottom:12px; border-bottom:1px solid #f1f5f9; padding-bottom:8px;">
+                                <i class="fa-solid fa-graduation-cap text-primary me-2"></i> Education & Languages
+                            </h6>
+                            <p style="font-size:13.5px; margin-bottom:6px;"><strong>Qualification:</strong> <span id="modalEducation">—</span></p>
+                            <p style="font-size:13.5px; margin-bottom:6px;"><strong>University:</strong> <span id="modalUniversity">—</span></p>
+                            <p style="font-size:13.5px; margin-bottom:0;"><strong>Languages:</strong> <span id="modalLanguages">—</span></p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:16px; height:100%;">
+                            <h6 style="font-size:14px; font-weight:700; color:#0f172a; margin-bottom:12px; border-bottom:1px solid #f1f5f9; padding-bottom:8px;">
+                                <i class="fa-solid fa-tags text-primary me-2"></i> Skills & Preferences
+                            </h6>
+                            <p style="font-size:13px; margin-bottom:6px;"><strong>Job Categories:</strong> <span id="modalCategories">—</span></p>
+                            <div id="modalSkillsTags" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Cover Letter -->
+                    <div class="col-12">
+                        <div style="background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:16px;">
+                            <h6 style="font-size:14px; font-weight:700; color:#0f172a; margin-bottom:8px;">
+                                <i class="fa-solid fa-align-left text-primary me-2"></i> Cover Note / Candidate Summary
+                            </h6>
+                            <p style="font-size:13.5px; color:#475569; margin:0; line-height:1.6;" id="modalCoverLetter">
+                                No cover note provided.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Internal Recruitment Notes Section -->
+                <div class="internal-notes-box">
+                    <h6 style="font-size:14px; font-weight:700; color:#0f172a; margin-bottom:10px;">
+                        <i class="fa-solid fa-lock text-warning me-2"></i> Private Recruiter Notes <small class="text-muted">(Confidential &bull; Never visible to candidate)</small>
+                    </h6>
+                    
+                    <div class="notes-list" id="modalNotesList">
+                        <!-- Notes populated dynamically -->
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <input type="text" id="inputNewNote" class="form-control form-control-sm" placeholder="Add a private note (e.g., Screening passed, Interview scheduled with client)...">
+                        <button type="button" id="btnAddNote" class="btn btn-sm btn-primary" style="background:#4f46e5; border:none; white-space:nowrap; padding:0 16px;">
+                            <i class="fa-solid fa-plus"></i> Add Note
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="admin-modal-footer">
+                <span style="font-size:12px; color:#94a3b8;"><i class="fa-solid fa-shield-halved me-1"></i> Data stored securely in local database</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnFooterClose" style="border-radius:6px;">Close Window</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="wp-content/themes/recrute/assets/js/candidate-portal.js"></script>
+    <script>
+        // =========================================================================
+        // 1. ADMIN AUTHENTICATION GATE ENGINE
+        // =========================================================================
+        (function() {
+            const authGate = document.getElementById('adminAuthGate');
+            const loginForm = document.getElementById('adminLoginForm');
+            const usernameInput = document.getElementById('adminUsername');
+            const passwordInput = document.getElementById('adminPassword');
+            const authError = document.getElementById('authError');
+            const authErrorText = document.getElementById('authErrorText');
+            const togglePwd = document.getElementById('btnTogglePassword');
+            const logoutBtn = document.getElementById('btnAdminLogout');
+            const rememberChk = document.getElementById('authRemember');
+
+            // Toggle Password Visibility
+            togglePwd.addEventListener('click', function() {
+                const isPwd = passwordInput.type === 'password';
+                passwordInput.type = isPwd ? 'text' : 'password';
+                this.classList.toggle('fa-eye', !isPwd);
+                this.classList.toggle('fa-eye-slash', isPwd);
+            });
+
+            // Check if already authenticated
+            function checkAuth() {
+                const sessionAuth = sessionStorage.getItem('agency_admin_logged_in');
+                const localAuth = localStorage.getItem('agency_admin_logged_in');
+                if (sessionAuth === 'true' || localAuth === 'true') {
+                    authGate.style.display = 'none';
+                    return true;
+                } else {
+                    authGate.style.display = 'flex';
+                    passwordInput.focus();
+                    return false;
+                }
+            }
+
+            // Forgot Password / Recovery View Toggle
+            const btnShowForgot = document.getElementById('btnShowForgotModal');
+            const recoveryBox = document.getElementById('authRecoveryBox');
+            const btnCancelRecovery = document.getElementById('btnCancelRecovery');
+            const resetForm = document.getElementById('adminResetPasswordForm');
+            const recoveryAlert = document.getElementById('recoveryAlert');
+            const inputRecoveryKey = document.getElementById('inputRecoveryKey');
+            const inputNewAdminPassword = document.getElementById('inputNewAdminPassword');
+            const inputConfirmNewPassword = document.getElementById('inputConfirmNewPassword');
+            const authCardTitle = document.getElementById('authCardTitle');
+            const authCardSubtitle = document.getElementById('authCardSubtitle');
+
+            function showRecoveryView() {
+                loginForm.style.display = 'none';
+                recoveryBox.style.display = 'block';
+                if (authCardTitle) authCardTitle.textContent = 'Password Recovery';
+                if (authCardSubtitle) authCardSubtitle.textContent = 'Enter your Master Security Key or Admin Email to create a new password.';
+                authError.classList.remove('active');
+                recoveryAlert.style.display = 'none';
+                inputRecoveryKey.value = '';
+                inputNewAdminPassword.value = '';
+                inputConfirmNewPassword.value = '';
+                inputRecoveryKey.focus();
+            }
+
+            function showLoginView() {
+                recoveryBox.style.display = 'none';
+                loginForm.style.display = 'block';
+                if (authCardTitle) authCardTitle.textContent = 'Recruiter Admin Login';
+                if (authCardSubtitle) authCardSubtitle.textContent = 'Enter your authorized administrative credentials to access the candidate database.';
+                recoveryAlert.style.display = 'none';
+                passwordInput.focus();
+            }
+
+            if (btnShowForgot) {
+                btnShowForgot.addEventListener('click', showRecoveryView);
+            }
+
+            if (btnCancelRecovery) {
+                btnCancelRecovery.addEventListener('click', showLoginView);
+            }
+
+            // Handle Password Reset (Synchronized across all browsers via the admin-auth function)
+            if (resetForm) {
+                const btnSubmitReset = resetForm.querySelector('button[type="submit"]');
+                resetForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const key = inputRecoveryKey.value.trim();
+                    const newPass = inputNewAdminPassword.value.trim();
+                    const confirmPass = inputConfirmNewPassword.value.trim();
+
+                    if (!key) {
+                        recoveryAlert.className = 'alert alert-danger py-2 mb-3';
+                        recoveryAlert.style.display = 'block';
+                        recoveryAlert.innerHTML = '<i class="fa-solid fa-circle-exclamation me-1"></i> Please enter your Master Security Key or Admin Email.';
+                        return;
+                    }
+
+                    if (newPass.length < 4) {
+                        recoveryAlert.className = 'alert alert-danger py-2 mb-3';
+                        recoveryAlert.style.display = 'block';
+                        recoveryAlert.innerHTML = '<i class="fa-solid fa-circle-exclamation me-1"></i> Password must be at least 4 characters long.';
+                        return;
+                    }
+
+                    if (newPass !== confirmPass) {
+                        recoveryAlert.className = 'alert alert-danger py-2 mb-3';
+                        recoveryAlert.style.display = 'block';
+                        recoveryAlert.innerHTML = '<i class="fa-solid fa-circle-exclamation me-1"></i> New passwords do not match. Please re-type.';
+                        return;
+                    }
+
+                    // Show loading status
+                    if (btnSubmitReset) {
+                        btnSubmitReset.disabled = true;
+                        btnSubmitReset.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin me-2"></i> Saving new password...';
+                    }
+
+                    try {
+                        const response = await fetch('/api/admin-auth', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                action: 'reset',
+                                recoveryKey: key,
+                                newPassword: newPass
+                            })
+                        });
+
+                        const resData = await response.json();
+
+                        if (resData.status === 'success') {
+                            recoveryAlert.className = 'alert alert-success py-2 mb-3';
+                            recoveryAlert.style.display = 'block';
+                            recoveryAlert.innerHTML = '<i class="fa-solid fa-circle-check me-1"></i> <strong>Password updated successfully!</strong> Valid across all browsers & devices. Switching to login...';
+
+                            passwordInput.value = newPass;
+
+                            setTimeout(() => {
+                                showLoginView();
+                            }, 1500);
+                        } else {
+                            recoveryAlert.className = 'alert alert-danger py-2 mb-3';
+                            recoveryAlert.style.display = 'block';
+                            recoveryAlert.innerHTML = `<i class="fa-solid fa-circle-exclamation me-1"></i> ${resData.message || 'Invalid Master Security Key or Admin Email.'}`;
+                        }
+                    } catch (err) {
+                        recoveryAlert.className = 'alert alert-danger py-2 mb-3';
+                        recoveryAlert.style.display = 'block';
+                        recoveryAlert.innerHTML = '<i class="fa-solid fa-circle-exclamation me-1"></i> Could not reach the server. Please check your connection and try again.';
+                    } finally {
+                        if (btnSubmitReset) {
+                            btnSubmitReset.disabled = false;
+                            btnSubmitReset.innerHTML = '<i class="fa-solid fa-key me-1"></i> Set New Admin Password';
+                        }
+                    }
+                });
+            }
+
+            // Handle Login Submission (Verified via the admin-auth function)
+            loginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const user = usernameInput.value.trim();
+                const pass = passwordInput.value.trim();
+                const btnSubmitLogin = loginForm.querySelector('button[type="submit"]');
+
+                if (!user || !pass) {
+                    authErrorText.textContent = 'Please enter both username and password.';
+                    authError.classList.add('active');
+                    return;
+                }
+
+                if (btnSubmitLogin) {
+                    btnSubmitLogin.disabled = true;
+                    btnSubmitLogin.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin me-2"></i> Verifying...';
+                }
+
+                try {
+                    const response = await fetch('/api/admin-auth', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'login',
+                            username: user,
+                            password: pass
+                        })
+                    });
+
+                    const resData = await response.json();
+
+                    if (resData.status === 'success' && resData.authenticated) {
+                        authError.classList.remove('active');
+                        if (rememberChk.checked) {
+                            localStorage.setItem('agency_admin_logged_in', 'true');
+                        } else {
+                            sessionStorage.setItem('agency_admin_logged_in', 'true');
+                        }
+                        authGate.style.display = 'none';
+                        if (window.renderAdminDashboard) window.renderAdminDashboard();
+                        return;
+                    } else {
+                        authErrorText.textContent = resData.message || 'Invalid credentials. Please enter a valid password or click "Forgot Password?".';
+                        authError.classList.add('active');
+                        passwordInput.select();
+                    }
+                } catch (err) {
+                    authErrorText.textContent = 'Could not reach the server. Please check your connection and try again.';
+                    authError.classList.add('active');
+                    passwordInput.select();
+                } finally {
+                    if (btnSubmitLogin) {
+                        btnSubmitLogin.disabled = false;
+                        btnSubmitLogin.innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket me-2"></i> Access Recruitment Dashboard';
+                    }
+                }
+            });
+
+            // Handle Logout
+            logoutBtn.addEventListener('click', function() {
+                sessionStorage.removeItem('agency_admin_logged_in');
+                localStorage.removeItem('agency_admin_logged_in');
+                authGate.style.display = 'flex';
+                passwordInput.value = '';
+                passwordInput.focus();
+            });
+
+            checkAuth();
+        })();
+
+        // =========================================================================
+        // 2. CANDIDATE MANAGEMENT DASHBOARD ENGINE
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', function () {
+            let currentCandidateId = null;
+
+            // DOM Elements
+            const tableBody = document.getElementById('candidateTableBody');
+            const searchInput = document.getElementById('adminSearchInput');
+            const filterStatus = document.getElementById('filterStatus');
+            const filterCategory = document.getElementById('filterCategory');
+            const filterExperience = document.getElementById('filterExperience');
+            const sortSelect = document.getElementById('sortCandidates');
+            const modal = document.getElementById('candidateModalOverlay');
+            const modalStatusSelect = document.getElementById('modalStatusSelect');
+            const btnAddNote = document.getElementById('btnAddNote');
+            const inputNewNote = document.getElementById('inputNewNote');
+            const btnExportCSV = document.getElementById('btnExportCSV');
+
+            function renderStats() {
+                if (!window.AgencyCandidateDB) return;
+                const all = window.AgencyCandidateDB.getAll();
+                document.getElementById('statTotal').textContent = all.length;
+                document.getElementById('statNew').textContent = all.filter(c => c.status === 'New').length;
+                document.getElementById('statReview').textContent = all.filter(c => c.status === 'Under Review').length;
+                document.getElementById('statShortlist').textContent = all.filter(c => c.status === 'Shortlisted').length;
+                document.getElementById('statInterview').textContent = all.filter(c => c.status === 'Interview Scheduled').length;
+                document.getElementById('statSelected').textContent = all.filter(c => c.status === 'Selected').length;
+                document.getElementById('statPlaced').textContent = all.filter(c => c.status === 'Placed').length;
+                document.getElementById('statRejected').textContent = all.filter(c => c.status === 'Rejected').length;
+            }
+
+            function getStatusBadgeClass(status) {
+                switch (status) {
+                    case 'New': return 'new';
+                    case 'Under Review': return 'under-review';
+                    case 'Shortlisted': return 'shortlisted';
+                    case 'Interview Scheduled': return 'interview';
+                    case 'Selected': return 'selected';
+                    case 'Placed': return 'placed';
+                    case 'Rejected': return 'rejected';
+                    default: return 'on-hold';
+                }
+            }
+
+            function renderTable() {
+                if (!window.AgencyCandidateDB) return;
+                const candidates = window.AgencyCandidateDB.getAll();
+                const q = (searchInput.value || '').trim().toLowerCase();
+                const st = filterStatus.value;
+                const cat = filterCategory.value;
+                const exp = filterExperience.value;
+                const sort = sortSelect.value;
+
+                let filtered = candidates.filter(c => {
+                    const cName = (c.name || '').toLowerCase();
+                    const cId = (c.id || '').toLowerCase();
+                    const cEmail = (c.email || '').toLowerCase();
+                    const cRole = (c.jobTitle || '').toLowerCase();
+                    const cSkills = Array.isArray(c.skills) ? c.skills : [];
+
+                    const matchQ = !q ||
+                        cName.includes(q) ||
+                        cId.includes(q) ||
+                        cEmail.includes(q) ||
+                        cRole.includes(q) ||
+                        cSkills.some(s => (s || '').toLowerCase().includes(q));
+
+                    const matchStatus = !st || c.status === st;
+                    const matchCat = !cat || (Array.isArray(c.preferredCategories) && c.preferredCategories.includes(cat));
+                    const matchExp = !exp || c.experience === exp;
+
+                    return matchQ && matchStatus && matchCat && matchExp;
+                });
+
+                // Sorting
+                if (sort === 'newest') {
+                    filtered.sort((a, b) => new Date(b.appliedDate || 0) - new Date(a.appliedDate || 0));
+                } else if (sort === 'oldest') {
+                    filtered.sort((a, b) => new Date(a.appliedDate || 0) - new Date(b.appliedDate || 0));
+                } else if (sort === 'name') {
+                    filtered.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+                }
+
+                tableBody.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    tableBody.innerHTML = `<tr><td colspan="8" class="text-center py-5 text-muted"><i class="fa-solid fa-folder-open fa-2x mb-3 d-block"></i>No matching candidate applications found.</td></tr>`;
+                    return;
+                }
+
+                filtered.forEach(c => {
+                    const tr = document.createElement('tr');
+                    const badgeClass = getStatusBadgeClass(c.status);
+                    const cats = (Array.isArray(c.preferredCategories) ? c.preferredCategories : []).slice(0, 2).join(', ');
+
+                    tr.innerHTML = `
+                        <td><strong style="color:#4f46e5; font-family:monospace; font-size:13.5px;">${escapeHtml(c.id)}</strong></td>
+                        <td>
+                            <div style="font-weight:700; color:#0f172a;">${escapeHtml(c.name || '—')}</div>
+                            <div style="font-size:12px; color:#64748b;">${escapeHtml(c.email || '')} &bull; ${escapeHtml(c.phone || '')}</div>
+                        </td>
+                        <td>
+                            <div style="font-weight:600;">${escapeHtml(c.jobTitle || 'General Application')}</div>
+                            <div style="font-size:12px; color:#94a3b8;">${escapeHtml(cats || 'Any')}</div>
+                        </td>
+                        <td><span class="badge bg-light text-dark border" style="font-size:12px;">${escapeHtml(c.experience || 'N/A')}</span></td>
+                        <td>${escapeHtml(c.city || '—')}${c.country ? ', ' + escapeHtml(c.country) : ''}</td>
+                        <td><span class="status-badge ${badgeClass}">${escapeHtml(c.status || 'New')}</span></td>
+                        <td style="font-size:12.5px; color:#64748b;">${c.appliedDate ? escapeHtml(c.appliedDate.substring(0, 10)) : '—'}</td>
+                        <td style="text-align: right;">
+                            <button type="button" class="btn btn-sm btn-primary btn-view-candidate" onclick="window.openCandidateModal('${escapeHtml(c.id)}')" style="background:#4f46e5; border:none; border-radius:6px; font-weight:700; font-size:12px; padding:6px 14px; white-space:nowrap;">
+                                <i class="fa-solid fa-eye me-1"></i> View Profile
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+            }
+
+            // Global openCandidateModal function
+            window.openCandidateModal = function(id) {
+                currentCandidateId = id;
+                if (!window.AgencyCandidateDB) return;
+                const all = window.AgencyCandidateDB.getAll();
+                const c = all.find(item => item.id === id);
+                if (!c) {
+                    alert('Candidate details not found.');
+                    return;
+                }
+
+                // Initials
+                const nameStr = c.name || 'Candidate';
+                const initials = nameStr.split(' ').map(n => n[0]).filter(Boolean).join('').substring(0, 2).toUpperCase() || 'CD';
+                document.getElementById('modalAvatar').textContent = initials;
+                document.getElementById('modalCandidateName').textContent = nameStr;
+                document.getElementById('modalCandidateRole').textContent = c.jobTitle || 'General Application';
+                document.getElementById('modalCandidateID').textContent = c.id;
+
+                // Form & detail values
+                modalStatusSelect.value = c.status || 'New';
+                document.getElementById('modalEmail').textContent = c.email || '—';
+                document.getElementById('modalPhone').textContent = c.phone || '—';
+                document.getElementById('modalLocation').textContent = [c.city, c.state, c.country].filter(Boolean).join(', ') || '—';
+                document.getElementById('modalRelocate').textContent = c.relocate || 'Yes';
+                document.getElementById('modalExperience').textContent = c.experience || '—';
+                document.getElementById('modalCompany').textContent = c.company || 'Not Specified';
+                document.getElementById('modalNotice').textContent = c.noticePeriod || 'Immediate';
+                document.getElementById('modalSalary').textContent = (c.currentSalary || c.expectedSalary) ? `${c.currentSalary || '—'} → ${c.expectedSalary || '—'}` : 'Not Specified';
+                document.getElementById('modalEducation').textContent = [c.qualification, c.degree].filter(Boolean).join(' - ') || '—';
+                document.getElementById('modalUniversity').textContent = [c.university, c.passingYear].filter(Boolean).join(' - ') || '—';
+
+                // Languages
+                const langArr = Array.isArray(c.languages) ? c.languages : [];
+                const langStr = langArr.map(l => `${l.lang || 'Language'} (${l.speak || 'Good'})`).join(', ') || 'English';
+                document.getElementById('modalLanguages').textContent = langStr;
+
+                // Categories
+                const catArr = Array.isArray(c.preferredCategories) ? c.preferredCategories : [];
+                document.getElementById('modalCategories').textContent = catArr.join(', ') || 'Any';
+
+                // Skills tags
+                const skillsContainer = document.getElementById('modalSkillsTags');
+                const skillsArr = Array.isArray(c.skills) ? c.skills : [];
+                skillsContainer.innerHTML = skillsArr.map(s => `<span class="badge bg-light text-primary border" style="font-size:12px; padding:5px 10px;">${escapeHtml(s)}</span>`).join(' ') || 'None';
+
+                // Cover letter
+                document.getElementById('modalCoverLetter').textContent = c.coverLetter || 'No additional cover note provided.';
+
+                // Action links
+                document.getElementById('btnModalEmail').href = `mailto:${c.email || ''}?subject=Career Opportunity from Recruiting Agency - Ref: ${c.id}`;
+                const rawPhone = String(c.phone || '');
+                const cleanPhone = rawPhone.replace(/[^0-9]/g, '');
+                const waMsg = encodeURIComponent(`Hello ${c.name || ''}, greetings from Recruiting Agency regarding your application (${c.id}) for ${c.jobTitle || 'the role'}.`);
+                document.getElementById('btnModalWhatsApp').href = cleanPhone ? `https://wa.me/${cleanPhone}?text=${waMsg}` : '#';
+                document.getElementById('btnModalCall').href = cleanPhone ? `tel:${rawPhone}` : '#';
+
+                // Download CV action
+                document.getElementById('btnModalDownloadCV').onclick = function () {
+                    const candidateCVName = c.cvFileName || `${(c.name || 'Candidate').replace(/\s+/g, '_')}_Resume.pdf`;
+                    // Generate formatted candidate summary download
+                    const textData = `=====================================================
+RECRUITING AGENCY — OFFICIAL CANDIDATE DOSSIER
+=====================================================
+Candidate Ref     : ${c.id}
+Full Name         : ${c.name}
+Application Status: ${c.status}
+Applied Date      : ${c.appliedDate || 'N/A'}
+Job Applied For   : ${c.jobAppliedFor || c.jobTitle || 'General Pool'}
+
+-----------------------------------------------------
+1. CONTACT & LOCATION
+-----------------------------------------------------
+Email Address     : ${c.email || 'N/A'}
+Phone Number      : ${c.phone || 'N/A'}
+WhatsApp          : ${c.whatsapp || 'N/A'}
+Current Location  : ${c.city || ''}, ${c.state || ''}, ${c.country || ''}
+Address           : ${c.address || 'N/A'}
+
+-----------------------------------------------------
+2. EMPLOYMENT & QUALIFICATIONS
+-----------------------------------------------------
+Current Role      : ${c.jobTitle || 'N/A'}
+Total Experience  : ${c.experience || 'N/A'}
+Company           : ${c.company || 'N/A'}
+Salary Expectation: ${c.currentSalary || 'N/A'} -> ${c.expectedSalary || 'N/A'}
+Notice Period     : ${c.noticePeriod || 'Immediate'}
+Highest Degree    : ${c.qualification || 'N/A'} (${c.degree || ''})
+University        : ${c.university || 'N/A'} (${c.passingYear || ''})
+
+-----------------------------------------------------
+3. SKILLS & PREFERENCES
+-----------------------------------------------------
+Skills            : ${(c.skills || []).join(', ')}
+Preferred Sectors : ${(c.preferredCategories || []).join(', ')}
+Preferred Roles   : ${c.preferredRole || 'N/A'}
+Preferred Location: ${(c.preferredLocations || []).join(', ')}
+Relocation        : ${c.relocate || 'Yes'}
+Languages         : ${langStr}
+
+-----------------------------------------------------
+4. COVER NOTE & ATTACHED RESUME
+-----------------------------------------------------
+Resume File Attached: ${candidateCVName}
+Cover Note:
+${c.coverLetter || 'No cover note provided.'}
+=====================================================`;
+
+                    const blob = new Blob([textData], { type: 'text/plain;charset=utf-8;' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${c.id}_${(c.name || 'Candidate').replace(/\s+/g, '_')}_Dossier.txt`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                };
+
+                renderNotes(c);
+                modal.classList.add('active');
+            };
+
+            function renderNotes(c) {
+                const notesList = document.getElementById('modalNotesList');
+                notesList.innerHTML = '';
+                const notesArr = Array.isArray(c.notes) ? c.notes : [];
+                if (notesArr.length === 0) {
+                    notesList.innerHTML = '<p class="text-muted" style="font-size:12px; margin-bottom:8px;">No internal recruiter notes added yet.</p>';
+                    return;
+                }
+                notesArr.forEach(note => {
+                    const div = document.createElement('div');
+                    div.className = 'note-item';
+                    div.innerHTML = `
+                        <div class="note-meta">
+                            <strong>${escapeHtml(note.author || 'Recruiter')}</strong>
+                            <span>${escapeHtml(note.date || '')}</span>
+                        </div>
+                        <div>${escapeHtml(note.text || '')}</div>
+                    `;
+                    notesList.appendChild(div);
+                });
+            }
+
+            // Change Status Event
+            modalStatusSelect.addEventListener('change', function () {
+                if (currentCandidateId && window.AgencyCandidateDB) {
+                    window.AgencyCandidateDB.updateStatus(currentCandidateId, this.value);
+                    renderStats();
+                    renderTable();
+                }
+            });
+
+            // Add Note Event
+            btnAddNote.addEventListener('click', function () {
+                const text = inputNewNote.value.trim();
+                if (text && currentCandidateId && window.AgencyCandidateDB) {
+                    window.AgencyCandidateDB.addNote(currentCandidateId, 'Lead Recruiter', text);
+                    inputNewNote.value = '';
+                    const updated = window.AgencyCandidateDB.getAll().find(item => item.id === currentCandidateId);
+                    if (updated) renderNotes(updated);
+                }
+            });
+
+            inputNewNote.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    btnAddNote.click();
+                }
+            });
+
+            // Modal Close handlers
+            function closeModal() {
+                modal.classList.remove('active');
+                currentCandidateId = null;
+            }
+
+            document.getElementById('btnCloseModal').onclick = closeModal;
+            document.getElementById('btnFooterClose').onclick = closeModal;
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) closeModal();
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+
+            // Search & Filter change events
+            searchInput.addEventListener('input', renderTable);
+            filterStatus.addEventListener('change', renderTable);
+            filterCategory.addEventListener('change', renderTable);
+            filterExperience.addEventListener('change', renderTable);
+            sortSelect.addEventListener('change', renderTable);
+
+            // Export to CSV
+            btnExportCSV.addEventListener('click', function () {
+                if (!window.AgencyCandidateDB) return;
+                const all = window.AgencyCandidateDB.getAll();
+                let csv = 'Candidate ID,Full Name,Email,Phone,Current Role,Experience,Location,Status,Applied Date\n';
+                all.forEach(c => {
+                    csv += `"${c.id}","${c.name || ''}","${c.email || ''}","${c.phone || ''}","${c.jobTitle || ''}","${c.experience || ''}","${c.city || ''}, ${c.country || ''}","${c.status || 'New'}","${c.appliedDate || ''}"\n`;
+                });
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Candidates_Export_${new Date().toISOString().substring(0, 10)}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+
+            function escapeHtml(str) {
+                if (!str) return '';
+                return String(str).replace(/[&<>"']/g, function (m) {
+                    return ({
+                        '&': '&amp;',
+                        '<': '&lt;',
+                        '>': '&gt;',
+                        '"': '&quot;',
+                        "'": '&#039;'
+                    })[m];
+                });
+            }
+
+            // Expose globally for re-render
+            window.renderAdminDashboard = function() {
+                renderStats();
+                renderTable();
+            };
+
+            // Initial render
+            window.renderAdminDashboard();
+        });
+    </script>
+<script>
+// ============================================================
+//  EMAIL LOGS PANEL
+// ============================================================
+const emailLogsPanel = document.getElementById('emailLogsPanel');
+const emailLogsContent = document.getElementById('emailLogsContent');
+const emailLogsSummary = document.getElementById('emailLogsSummary');
+
+document.getElementById('btnViewEmailLogs').addEventListener('click', () => {
+    emailLogsPanel.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    loadEmailLogs();
+});
+
+function closeEmailLogs() {
+    emailLogsPanel.style.display = 'none';
+    document.body.style.overflow = '';
+}
+
+function clearEmailLogs() {
+    if (!confirm('Clear all email dispatch logs? This cannot be undone.')) return;
+    fetch('send-email.php?action=clear_logs')
+        .then(r => r.json())
+        .then(() => loadEmailLogs())
+        .catch(() => alert('Could not clear logs — ensure XAMPP Apache is running.'));
+}
+
+function loadEmailLogs() {
+    emailLogsContent.innerHTML = '<div style="text-align:center;color:#64748b;padding:40px;"><i class="fa-solid fa-circle-notch fa-spin me-2"></i> Loading...</div>';
+    emailLogsSummary.textContent = 'Loading logs...';
+    fetch('send-email.php?action=get_logs')
+        .then(r => r.json())
+        .then(logs => renderEmailLogs(logs))
+        .catch(err => {
+            emailLogsSummary.textContent = 'Could not load logs.';
+            emailLogsContent.innerHTML = `<div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:10px;padding:20px 24px;color:#ef4444;font-size:14px;">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                <strong>Cannot reach send-email.php</strong><br>
+                <span style="color:#94a3b8;font-size:13px;margin-top:6px;display:block;">Ensure XAMPP Apache is running and you are accessing via <code>http://localhost/agency/</code>. Error: ${err.message}</span>
+            </div>`;
+        });
+}
+
+function renderEmailLogs(logs) {
+    if (!Array.isArray(logs) || logs.length === 0) {
+        emailLogsSummary.textContent = 'No email logs found.';
+        emailLogsContent.innerHTML = '<div style="text-align:center;padding:48px;color:#475569;"><i class="fa-solid fa-inbox" style="font-size:36px;margin-bottom:12px;display:block;opacity:0.4;"></i>No emails have been dispatched yet.<br><span style="font-size:13px;">Submit a CV form to generate the first email log.</span></div>';
+        return;
+    }
+    const sentCount = logs.filter(l => l.candidate?.sent || l.admin?.sent).length;
+    const failCount = logs.length - sentCount;
+    emailLogsSummary.innerHTML = `<span style="color:#94a3b8;"><i class="fa-solid fa-envelope me-1"></i><strong style="color:#f1f5f9;">${logs.length}</strong> total logs &nbsp;|&nbsp; <i class="fa-solid fa-circle-check" style="color:#22c55e;"></i> <strong style="color:#22c55e;">${sentCount}</strong> sent &nbsp;|&nbsp; <i class="fa-solid fa-circle-exclamation" style="color:#f59e0b;"></i> <strong style="color:#f59e0b;">${failCount}</strong> not delivered (local mode)</span>`;
+    const html = logs.map((log, i) => {
+        const ts = new Date(log.timestamp);
+        const dateStr = isNaN(ts) ? log.timestamp : ts.toLocaleString('en-IN', {day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+        const candSent = log.candidate?.sent;
+        const adminSent = log.admin?.sent;
+        const candErr = log.candidate?.error || '';
+        return `<div style="background:#0f172a;border-radius:12px;padding:20px 24px;margin-bottom:14px;border:1px solid rgba(255,255,255,0.06);">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                <div>
+                    <div style="color:#e2a72e;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">REF: ${log.refId || '—'}</div>
+                    <div style="color:#f1f5f9;font-size:15px;font-weight:700;margin-bottom:2px;">${log.candidateName || 'Unknown'}</div>
+                    <div style="color:#64748b;font-size:13px;">${log.jobTitle || ''} &bull; ${log.candidateEmail || ''}</div>
+                </div>
+                <div style="font-size:12px;color:#475569;text-align:right;">${dateStr}</div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center;">
+                <span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:5px 12px;border-radius:20px;background:${candSent ? 'rgba(34,197,94,0.15)' : 'rgba(245,158,11,0.12)'};color:${candSent ? '#22c55e' : '#f59e0b'};border:1px solid ${candSent ? 'rgba(34,197,94,0.3)' : 'rgba(245,158,11,0.25)'};"><i class="fa-solid ${candSent ? 'fa-paper-plane' : 'fa-clock'}"></i> Candidate Email: ${candSent ? 'Sent' : 'Logged (not sent)'}</span>
+                <span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:5px 12px;border-radius:20px;background:${adminSent ? 'rgba(34,197,94,0.15)' : 'rgba(245,158,11,0.12)'};color:${adminSent ? '#22c55e' : '#f59e0b'};border:1px solid ${adminSent ? 'rgba(34,197,94,0.3)' : 'rgba(245,158,11,0.25)'};"><i class="fa-solid ${adminSent ? 'fa-paper-plane' : 'fa-clock'}"></i> Admin Alert: ${adminSent ? 'Sent' : 'Logged (not sent)'}</span>
+                ${candErr ? `<span style="font-size:11px;color:#f87171;background:rgba(239,68,68,0.1);padding:3px 10px;border-radius:20px;border:1px solid rgba(239,68,68,0.2);"><i class="fa-solid fa-triangle-exclamation me-1"></i>${candErr}</span>` : ''}
+                <div style="margin-left:auto;display:flex;gap:8px;">
+                    ${log.candidate?.html ? `<button onclick="previewEmail('candidate',${i})" style="background:rgba(79,70,229,0.15);color:#818cf8;border:1px solid rgba(79,70,229,0.3);border-radius:6px;padding:6px 14px;font-size:12px;cursor:pointer;font-weight:600;"><i class="fa-solid fa-eye me-1"></i>Candidate Email</button>` : ''}
+                    ${log.admin?.html ? `<button onclick="previewEmail('admin',${i})" style="background:rgba(226,167,46,0.12);color:#e2a72e;border:1px solid rgba(226,167,46,0.25);border-radius:6px;padding:6px 14px;font-size:12px;cursor:pointer;font-weight:600;"><i class="fa-solid fa-eye me-1"></i>Admin Email</button>` : ''}
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+    emailLogsContent.innerHTML = html;
+    window._emailLogs = logs;
+}
+
+function previewEmail(type, index) {
+    const log = window._emailLogs[index];
+    if (!log) return;
+    const emailData = log[type];
+    if (!emailData?.html) return;
+    const modal = document.getElementById('emailPreviewModal');
+    document.getElementById('emailPreviewLabel').textContent = type === 'candidate' ? '📧 Candidate Confirmation Email' : '🎯 Admin Notification Email';
+    document.getElementById('emailPreviewSubject').textContent = emailData.subject || 'Email Preview';
+    const frame = document.getElementById('emailPreviewFrame');
+    frame.srcdoc = emailData.html;
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeEmailPreview() {
+    document.getElementById('emailPreviewModal').style.display = 'none';
+    document.body.style.overflow = '';
+}
+
+// Close panels on ESC
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+        closeEmailPreview();
+        closeEmailLogs();
+    }
+});
+</script>
+</body>
+</html>

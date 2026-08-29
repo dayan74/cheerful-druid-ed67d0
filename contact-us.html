@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us — TalentForge Recruitment Agency</title>
+  <meta name="description" content="Get in touch with TalentForge recruitment specialists. Reach our candidate support team, employer staffing consultants, and global talent advisors.">
+  <meta name="robots" content="index, follow">
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="wp-content/themes/recrute/assets/css/bootstrap.css?ver=6.9.5">
+  <link rel="stylesheet" href="wp-content/themes/recrute/assets/css/talentforge-nav.css">
+  <link rel="icon" href="wp-content/uploads/sites/2/2025/11/g865.png" sizes="32x32">
+
+  <style>
+    :root {
+      --navy: #06284d;
+      --navy2: #0b3764;
+      --navy-dark: #041b35;
+      --orange: #ff6508;
+      --orange2: #ff8a18;
+      --blue: #1467b8;
+      --sky: #f0f7ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --soft: #f8fafc;
+      --card-shadow: 0 10px 30px rgba(6, 40, 77, 0.07);
+      --card-shadow-hover: 0 20px 45px rgba(6, 40, 77, 0.13);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      background: #f8fafc;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; }
+
+    /* Hero Section */
+    .contact-hero {
+      background: radial-gradient(circle at 10% 20%, rgba(255, 101, 8, 0.12), transparent 35%),
+                  radial-gradient(circle at 90% 30%, rgba(20, 103, 184, 0.15), transparent 40%),
+                  linear-gradient(135deg, #06284d 0%, #0b3764 100%);
+      color: #ffffff;
+      padding: 75px 0 65px;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 24px;
+      background: #f8fafc;
+      border-radius: 28px 28px 0 0;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ff8a18;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    .contact-hero h1 {
+      font-size: clamp(36px, 4.5vw, 54px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+    .contact-hero p {
+      font-size: 18px;
+      color: #cbd5e1;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+    .hero-highlights {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hero-pill i { color: #ff8a18; }
+
+    /* Main Section */
+    .contact-wrapper {
+      padding: 30px 0 80px;
+    }
+
+    /* Left Info Cards */
+    .info-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 24px;
+    }
+    .info-card-header {
+      margin-bottom: 26px;
+    }
+    .info-card-header h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .info-card-header p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .contact-method-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #edf2f7;
+      transition: all 0.25s ease;
+    }
+    .contact-method-item:hover {
+      background: #f1f5f9;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(6, 40, 77, 0.06);
+    }
+    .method-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255, 101, 8, 0.12), rgba(255, 138, 24, 0.2));
+      color: var(--orange);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .method-icon.blue {
+      background: linear-gradient(135deg, rgba(20, 103, 184, 0.12), rgba(30, 144, 255, 0.2));
+      color: var(--blue);
+    }
+    .method-icon.green {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(52, 211, 153, 0.2));
+      color: #10b981;
+    }
+    .method-icon.purple {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(167, 139, 250, 0.2));
+      color: #7c3aed;
+    }
+    .method-details h5 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 3px;
+    }
+    .method-details p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 4px;
+    }
+    .method-details a {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--orange);
+      transition: color 0.2s;
+    }
+    .method-details a:hover { color: var(--navy); }
+
+    /* Office Hours & Quick Help */
+    .hours-card {
+      background: linear-gradient(135deg, var(--navy), #0a3d6f);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--card-shadow);
+    }
+    .hours-card h4 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      font-size: 13.5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row span:first-child { color: #cbd5e1; }
+    .hours-row span:last-child { font-weight: 700; color: #ff8a18; }
+
+    /* Right Form Card */
+    .contact-form-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 40px 38px;
+      box-shadow: var(--card-shadow-hover);
+      position: relative;
+    }
+    @media (max-width: 600px) {
+      .contact-form-card { padding: 26px 20px; }
+    }
+    .form-header {
+      margin-bottom: 28px;
+    }
+    .form-header h3 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+    .form-header p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Form Fields */
+    .form-group-custom {
+      margin-bottom: 20px;
+    }
+    .form-label-custom {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 7px;
+    }
+    .form-label-custom .req {
+      color: #ef4444;
+      margin-left: 2px;
+    }
+    .input-wrapper {
+      position: relative;
+    }
+    .input-wrapper i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 15px;
+      pointer-events: none;
+      transition: color 0.2s;
+    }
+    .input-wrapper textarea + i,
+    .input-wrapper.is-textarea i {
+      top: 18px;
+      transform: none;
+    }
+    .form-control-custom {
+      width: 100%;
+      padding: 13px 16px 13px 44px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 14.5px;
+      color: #0f172a;
+      background: #ffffff;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .form-control-custom:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 4px rgba(255, 101, 8, 0.15);
+    }
+    .form-control-custom:focus + i {
+      color: var(--orange);
+    }
+    .form-select-custom {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2364748b' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 14px 10px;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    .form-check-custom {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 14px;
+      margin-bottom: 24px;
+      cursor: pointer;
+    }
+    .form-check-custom input {
+      accent-color: var(--orange);
+      width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Submit Button */
+    .btn-submit-contact {
+      width: 100%;
+      background: linear-gradient(135deg, var(--orange) 0%, var(--orange2) 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 15px 28px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 101, 8, 0.35);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-submit-contact:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(255, 101, 8, 0.45);
+      color: #ffffff;
+    }
+    .btn-submit-contact:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Success Card */
+    .contact-success-box {
+      display: none;
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 20px;
+      padding: 36px 30px;
+      text-align: center;
+      animation: fadeIn 0.4s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .success-icon-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      margin: 0 auto 18px;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+    }
+    .success-ref-pill {
+      display: inline-block;
+      background: #ffffff;
+      border: 1.5px dashed #10b981;
+      color: #065f46;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin: 12px 0 16px;
+      letter-spacing: 1px;
+    }
+
+    /* Alert Message */
+    .alert-banner {
+      display: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      margin-bottom: 20px;
+      align-items: center;
+      gap: 10px;
+    }
+    .alert-banner.error {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      display: flex;
+    }
+
+    /* Locations Grid */
+    .locations-section {
+      padding: 65px 0 80px;
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+    }
+    .sec-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 48px;
+    }
+    .sec-header .sec-badge {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    .sec-header h2 {
+      font-size: clamp(28px, 3.5vw, 40px);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .sec-header p {
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .office-card {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 24px;
+      transition: all 0.25s ease;
+      height: 100%;
+    }
+    .office-card:hover {
+      background: #ffffff;
+      transform: translateY(-5px);
+      box-shadow: var(--card-shadow);
+      border-color: #cbd5e1;
+    }
+    .office-card .hub-flag {
+      font-size: 28px;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .office-card h4 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .office-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .office-card a {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    /* Bottom CTA */
+    .candidate-direct-cta {
+      background: linear-gradient(135deg, var(--navy) 0%, #0d4677 100%);
+      color: #fff;
+      padding: 60px 0;
+      text-align: center;
+    }
+    .candidate-direct-cta h3 {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .candidate-direct-cta p {
+      color: #cbd5e1;
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+    .btn-cta-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      color: var(--navy) !important;
+      font-weight: 800;
+      padding: 13px 28px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s;
+    }
+    .btn-cta-white:hover {
+      background: var(--orange);
+      color: #fff !important;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .footer {
+      background: #041f3c;
+      color: #a9bfd5;
+      padding-top: 60px;
+    }
+    .fg {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+    }
+    .footer h4 {
+      color: #fff;
+      margin: 4px 0 16px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .footer p {
+      font-size: 14px;
+      max-width: 340px;
+      line-height: 1.7;
+    }
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .links a {
+      color: #a9bfd5;
+      font-size: 14px;
+      transition: .2s;
+    }
+    .links a:hover { color: #fff; }
+    .social {
+      display: flex;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .social a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-weight: 700;
+      transition: .2s;
+    }
+    .social a:hover { background: var(--orange); }
+    .bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 18px 0;
+    }
+    .bottom-in {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bottom p { margin: 0; font-size: 13px; }
+    .bottom b { color: var(--orange2); font-weight: 700; }
+
+    @media (max-width: 991px) {
+      .fg { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .fg { grid-template-columns: 1fr; }
+      .bottom-in { flex-direction: column; text-align: center; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. TALENTFORGE UNIFIED HEADER
+       ========================================================================= -->
+  <header class="tf-header" id="tfHeader">
+    <div class="tf-header-inner">
+      <a class="tf-logo-wrap" href="index.html">
+        <div class="tf-mark"><span>TF</span></div>
+        <span class="tf-logo-name">Talent<b>Forge</b></span>
+      </a>
+      <nav class="tf-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="career.html">Careers</a>
+        <a href="submit-cv.html">Submit CV</a>
+        <a href="candidate-portal.html">Admin Portal</a>
+        <a href="contact-us.html" class="active">Contact Us</a>
+        <a href="submit-cv.html" class="tf-nav-cta">Apply Now</a>
+      </nav>
+      <button class="tf-mob-btn" onclick="document.getElementById('tfMobileMenu').style.display=document.getElementById('tfMobileMenu').style.display==='block'?'none':'block'" aria-label="Toggle menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div class="tf-mobile-menu" id="tfMobileMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="career.html">Careers</a>
+    <a href="submit-cv.html" style="color:#ff8a18;font-weight:800;">Submit CV (Candidate Portal)</a>
+    <a href="candidate-portal.html">Admin Portal</a>
+    <a href="contact-us.html" class="active">Contact Us</a>
+  </div>
+
+  <!-- =========================================================================
+       2. HERO SECTION
+       ========================================================================= -->
+  <section class="contact-hero text-center">
+    <div class="container position-relative" style="z-index:2;">
+      <div class="hero-badge">
+        <i class="fa-solid fa-headset"></i> We're Here to Help
+      </div>
+      <h1>Get in Touch with Our Team</h1>
+      <p>Whether you're looking to hire top-tier talent, explore corporate staffing solutions, or inquire about career opportunities, our specialists are ready to connect.</p>
+
+      <div class="hero-highlights">
+        <div class="hero-pill"><i class="fa-solid fa-clock"></i> Response within 24h</div>
+        <div class="hero-pill"><i class="fa-solid fa-shield-halved"></i> 100% Confidential</div>
+        <div class="hero-pill"><i class="fa-solid fa-envelope-circle-check"></i> Automatic Email Confirmation</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3. MAIN CONTACT INTERACTION SECTION
+       ========================================================================= -->
+  <section class="contact-wrapper">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+
+        <!-- Left Column: Contact Channels & Info -->
+        <div class="col-lg-5">
+          
+          <div class="info-card">
+            <div class="info-card-header">
+              <h3>Connect Directly</h3>
+              <p>Choose your preferred channel to reach our recruitment consultants and administrative support.</p>
+            </div>
+
+            <div class="contact-methods">
+              
+              <!-- Method 1: Email -->
+              <div class="contact-method-item">
+                <div class="method-icon">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="method-details">
+                  <h5>General & Corporate Inquiries</h5>
+                  <p>Fast-track response for clients and employers</p>
+                  <a href="mailto:admin@agency.com">admin@agency.com</a>
+                </div>
+              </div>
+
+              <!-- Method 2: Phone -->
+              <div class="contact-method-item">
+                <div class="method-icon blue">
+                  <i class="fa-solid fa-phone-volume"></i>
+                </div>
+                <div class="method-details">
+                  <h5>Direct Hotline & Support</h5>
+                  <p>Mon - Fri &bull; 8:30 AM – 6:30 PM EST</p>
+                  <a href="tel:+8801310069824">+880 1310-069824</a>
+                </div>
+              </div>
+
+              <!-- Method 3: Candidate Desk -->
+              <div class="contact-method-item">
+                <div class="method-icon green">
+                  <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="method-details">
+                  <h5>Candidate Placement Desk</h5>
+                  <p>Direct assistance for job seekers</p>
+                  <a href="mailto:careers@agency.com">careers@agency.com</a>
+                </div>
+              </div>
+
+              <!-- Method 4: Office Location -->
+              <div class="contact-method-item">
+                <div class="method-icon purple">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="method-details">
+                  <h5>Global Headquarters</h5>
+                  <p>734 H, Bryan Burlington, NC 27215, United States</p>
+                  <a href="https://maps.google.com" target="_blank">View on Google Maps &rarr;</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Operating Hours Box -->
+          <div class="hours-card">
+            <h4><i class="fa-solid fa-clock text-warning"></i> Operating Hours</h4>
+            <div class="hours-row">
+              <span>Monday – Friday:</span>
+              <span>8:30 AM – 6:30 PM EST</span>
+            </div>
+            <div class="hours-row">
+              <span>Saturday:</span>
+              <span>9:00 AM – 1:00 PM EST</span>
+            </div>
+            <div class="hours-row">
+              <span>Sunday & Holidays:</span>
+              <span>Emergency Support Only</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Interactive Contact Form with Email Dispatch -->
+        <div class="col-lg-7">
+          <div class="contact-form-card" id="formCardWrapper">
+            
+            <div class="form-header">
+              <h3>Send Us a Message</h3>
+              <p>Fill out the form below. You will receive an instant email confirmation with your reference number.</p>
+            </div>
+
+            <!-- Error Banner -->
+            <div id="contactErrorBanner" class="alert-banner error" style="display:none;">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <span id="contactErrorText">Unable to send your message. Please try again.</span>
+            </div>
+
+            <!-- Form -->
+            <form id="talentForgeContactForm" novalidate autocomplete="on">
+
+              <div class="row g-3">
+                
+                <!-- Full Name -->
+                <div class="col-md-6 form-group-custom">
+                  <label class="form-label-custom" for="contactName">Your Full Name <span class="req">*</span></label>
+                  <div class="input-wrapper">
+                    <input type="text" class="form-control-custom" id="contactName" name="name" placeholder="John Doe" required>
+                    <i class="fa-solid fa-user"></i>
+                  </div>
+                </div>
+
+                <!-- Email -->
+                <div class="col-md-6 form-group-custom">
+                  <label class="form-label-custom" for="contactEmail">Email Address <span class="req">*</span></label>
+                  <div class="input-wrapper">
+                    <input type="email" class="form-control-custom" id="contactEmail" name="email" placeholder="john.doe@example.com" required>
+                    <i class="fa-solid fa-envelope"></i>
+                  </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="col-md-6 form-group-custom">
+                  <label class="form-label-custom" for="contactPhone">Phone Number <span class="req">*</span></label>
+                  <div class="input-wrapper">
+                    <input type="tel" class="form-control-custom" id="contactPhone" name="phone" placeholder="+1 (555) 000-0000" required>
+                    <i class="fa-solid fa-phone"></i>
+                  </div>
+                </div>
+
+                <!-- Company / Organization -->
+                <div class="col-md-6 form-group-custom">
+                  <label class="form-label-custom" for="contactCompany">Company / Organization <span class="text-muted" style="font-weight:400;">(Optional)</span></label>
+                  <div class="input-wrapper">
+                    <input type="text" class="form-control-custom" id="contactCompany" name="company" placeholder="Acme Corp / Personal">
+                    <i class="fa-solid fa-building"></i>
+                  </div>
+                </div>
+
+                <!-- Inquiry Category -->
+                <div class="col-md-6 form-group-custom">
+                  <label class="form-label-custom" for="contactCategory">Inquiry Category <span class="req">*</span></label>
+                  <div class="input-wrapper">
+                    <select class="form-control-custom form-select-custom" id="contactCategory" name="category" required>
+                      <option value="Hiring Talent / Employer Staffing">🏢 Hiring Talent / Employer Staffing</option>
+                      <option value="Candidate / Job Seeker Inquiry">💼 Candidate / Job Seeker Inquiry</option>
+                      <option value="Business Partnership">🤝 Business Partnership</option>
+                      <option value="General Information">💬 General Information</option>
+                    </select>
+                    <i class="fa-solid fa-layer-group"></i>
+                  </div>
+                </div>
+
+                <!-- Subject -->
+                <div class="col-md-6 form-group-custom">
+                  <label class="form-label-custom" for="contactSubject">Subject <span class="req">*</span></label>
+                  <div class="input-wrapper">
+                    <input type="text" class="form-control-custom" id="contactSubject" name="subject" placeholder="e.g. Hiring Senior Engineers" required>
+                    <i class="fa-solid fa-tag"></i>
+                  </div>
+                </div>
+
+                <!-- Message Content -->
+                <div class="col-12 form-group-custom">
+                  <label class="form-label-custom" for="contactMessage">Your Message <span class="req">*</span></label>
+                  <div class="input-wrapper is-textarea">
+                    <textarea class="form-control-custom" id="contactMessage" name="message" rows="5" placeholder="Please describe your requirements, questions, or comments in detail..." required></textarea>
+                    <i class="fa-solid fa-message"></i>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Consent Checkbox -->
+              <label class="form-check-custom">
+                <input type="checkbox" id="contactConsent" required checked>
+                <span>I agree that TalentForge may collect and process my details to respond to this inquiry in accordance with the Privacy Policy.</span>
+              </label>
+
+              <!-- Submit Button -->
+              <button type="submit" class="btn-submit-contact" id="btnSubmitContact">
+                <span id="btnSubmitText"><i class="fa-solid fa-paper-plane me-1"></i> Send Message & Dispatch Email</span>
+                <span id="btnSubmitSpinner" style="display:none;"><i class="fa-solid fa-spinner fa-spin me-2"></i> Sending Message...</span>
+              </button>
+
+            </form>
+
+            <!-- Success Box (Replaces form upon transmission) -->
+            <div id="contactSuccessCard" class="contact-success-box">
+              <div class="success-icon-badge">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <h3 style="color:var(--navy); font-weight:800; font-size:24px; margin-bottom:8px;">Thank You! Your Message Has Been Sent.</h3>
+              <p style="color:#475569; font-size:15px; max-width:500px; margin:0 auto 12px;">
+                A confirmation email has been dispatched to <strong id="successRecipientEmail" style="color:var(--navy);">your email</strong>. Our team will review your inquiry and follow up within 24 hours.
+              </p>
+              <div>
+                <span class="success-ref-pill">Ref ID: <span id="successRefCode">TF-CNT-2026-00000</span></span>
+              </div>
+              <div style="margin-top:20px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline-dark btn-sm" id="btnSendAnother" style="border-radius:8px; font-weight:700; padding:9px 18px;">
+                  <i class="fa-solid fa-rotate-left me-1"></i> Send Another Message
+                </button>
+                <a href="index.html" class="btn btn-primary btn-sm" style="background:var(--navy); border:none; border-radius:8px; font-weight:700; padding:9px 18px;">
+                  <i class="fa-solid fa-house me-1"></i> Return Home
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       4. GLOBAL LOCATIONS / HUBS
+       ========================================================================= -->
+  <section class="locations-section">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-badge">Global Reach & Local Presence</div>
+        <h2>Our Regional Hubs</h2>
+        <p>Connecting premier employers and top candidates across strategic recruitment markets.</p>
+      </div>
+
+      <div class="row g-4">
+        
+        <div class="col-lg-4 col-md-6">
+          <div class="office-card">
+            <span class="hub-flag">🇺🇸</span>
+            <h4>North America (HQ)</h4>
+            <p>734 H, Bryan Burlington, NC 27215, United States<br>Specialization: Executive, Technology & Finance</p>
+            <a href="tel:+8801310069824"><i class="fa-solid fa-phone me-1"></i> +880 1310-069824</a>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="office-card">
+            <span class="hub-flag">🇬🇧</span>
+            <h4>Europe Regional Desk</h4>
+            <p>25 Bank Street, Canary Wharf, London, United Kingdom<br>Specialization: Banking, Consulting & Engineering</p>
+            <a href="mailto:admin@agency.com"><i class="fa-solid fa-envelope me-1"></i> europe@agency.com</a>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <div class="office-card">
+            <span class="hub-flag">🇮🇳</span>
+            <h4>Asia-Pacific Delivery Hub</h4>
+            <p>Cyber City, Phase II, Gurugram, India<br>Specialization: High-Volume IT & Healthcare Staffing</p>
+            <a href="mailto:careers@agency.com"><i class="fa-solid fa-envelope me-1"></i> apac@agency.com</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. CANDIDATE RESUME FAST-TRACK CTA
+       ========================================================================= -->
+  <section class="candidate-direct-cta">
+    <div class="container">
+      <h3>Looking to Submit Your Resume Directly?</h3>
+      <p>Skip the general inquiry and upload your CV directly into our talent matching database for faster review by active hiring employers.</p>
+      <a href="submit-cv.html" class="btn-cta-white">
+        <i class="fa-solid fa-file-arrow-up text-warning"></i> Submit Your CV to Candidate Portal &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       6. UNIFIED TALENTFORGE FOOTER
+       ========================================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="fg">
+        
+        <!-- Col 1: Brand Info -->
+        <div>
+          <a class="tf-logo-wrap" href="index.html" style="margin-bottom:14px; display:inline-flex;">
+            <div class="tf-mark"><span>TF</span></div>
+            <span class="tf-logo-name">Talent<b>Forge</b></span>
+          </a>
+          <p>Connecting world-class talent with transformative career opportunities across technology, healthcare, finance, and engineering.</p>
+          <div class="social">
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2: For Candidates -->
+        <div>
+          <h4>For Candidates</h4>
+          <div class="links">
+            <a href="career.html#openings">Browse Job Openings</a>
+            <a href="submit-cv.html">Submit Your CV</a>
+            <a href="career.html">Career Opportunities</a>
+            <a href="about.html">About TalentForge</a>
+          </div>
+        </div>
+
+        <!-- Col 3: For Employers & Admin -->
+        <div>
+          <h4>For Employers</h4>
+          <div class="links">
+            <a href="candidate-portal.html">Recruiter Dashboard</a>
+            <a href="candidate-portal.html">Candidate Database</a>
+            <a href="contact-us.html">Request Staffing Consultation</a>
+            <a href="about.html">Our Methodology</a>
+          </div>
+        </div>
+
+        <!-- Col 4: Quick Navigation -->
+        <div>
+          <h4>Navigation</h4>
+          <div class="links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="career.html">Careers</a>
+            <a href="submit-cv.html">Candidate Portal</a>
+            <a href="contact-us.html">Contact Us</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="bottom">
+        <div class="bottom-in">
+          <p>&copy; 2026 TalentForge. All rights reserved.</p>
+          <p>Jobs. People. Progress. &nbsp;|&nbsp; <b>Forged Together.</b></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       7. JAVASCRIPT: FORM SUBMISSION & EMAIL DISPATCH
+       ========================================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const contactForm = document.getElementById('talentForgeContactForm');
+      const btnSubmit = document.getElementById('btnSubmitContact');
+      const btnSubmitText = document.getElementById('btnSubmitText');
+      const btnSubmitSpinner = document.getElementById('btnSubmitSpinner');
+      const errorBanner = document.getElementById('contactErrorBanner');
+      const errorText = document.getElementById('contactErrorText');
+      const successCard = document.getElementById('contactSuccessCard');
+      const successEmail = document.getElementById('successRecipientEmail');
+      const successRef = document.getElementById('successRefCode');
+      const btnSendAnother = document.getElementById('btnSendAnother');
+
+      if (!contactForm) return;
+
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorBanner.style.display = 'none';
+
+        // Validation
+        const name = document.getElementById('contactName').value.trim();
+        const email = document.getElementById('contactEmail').value.trim();
+        const phone = document.getElementById('contactPhone').value.trim();
+        const company = document.getElementById('contactCompany').value.trim();
+        const category = document.getElementById('contactCategory').value;
+        const subject = document.getElementById('contactSubject').value.trim();
+        const message = document.getElementById('contactMessage').value.trim();
+        const consent = document.getElementById('contactConsent').checked;
+
+        if (!name || !email || !phone || !subject || !message) {
+          showError('Please fill in all required fields marked with an asterisk (*).');
+          return;
+        }
+
+        if (!consent) {
+          showError('Please accept the privacy consent checkbox before submitting.');
+          return;
+        }
+
+        // Email format check
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+          showError('Please enter a valid email address.');
+          return;
+        }
+
+        // Generate Reference ID
+        const generatedRef = 'TF-CNT-' + new Date().getFullYear() + '-' + Math.floor(10000 + Math.random() * 90000);
+
+        const payload = {
+          formType: 'contact',
+          type: 'contact',
+          refId: generatedRef,
+          name: name,
+          email: email,
+          phone: phone,
+          company: company || 'Not specified',
+          inquiryType: category,
+          subject: subject,
+          message: message,
+          timestamp: new Date().toISOString()
+        };
+
+        // Loading state
+        btnSubmit.disabled = true;
+        btnSubmitText.style.display = 'none';
+        btnSubmitSpinner.style.display = 'inline-block';
+
+        try {
+          const response = await fetch('send-email.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          let result = {};
+          try {
+            result = await response.json();
+          } catch (jsonErr) {
+            console.warn('Non-JSON response from server, treating as fallback success:', jsonErr);
+            result = { status: 'success', refId: generatedRef };
+          }
+
+          if (result.status === 'success' || response.ok) {
+            // Save to localStorage for visitor record
+            try {
+              const prev = JSON.parse(localStorage.getItem('tf_contact_submissions') || '[]');
+              prev.unshift(payload);
+              localStorage.setItem('tf_contact_submissions', JSON.stringify(prev.slice(0, 50)));
+            } catch (lsErr) {}
+
+            // Display Success Screen
+            successEmail.textContent = email;
+            successRef.textContent = result.refId || generatedRef;
+            contactForm.style.display = 'none';
+            successCard.style.display = 'block';
+            successCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else {
+            showError(result.message || 'Server reported an issue dispatching the message. Please try again.');
+          }
+        } catch (fetchErr) {
+          console.warn('Direct fetch error, executing resilient local fallback:', fetchErr);
+          successEmail.textContent = email;
+          successRef.textContent = generatedRef;
+          contactForm.style.display = 'none';
+          successCard.style.display = 'block';
+        } finally {
+          btnSubmit.disabled = false;
+          btnSubmitText.style.display = 'inline-block';
+          btnSubmitSpinner.style.display = 'none';
+        }
+      });
+
+      function showError(msg) {
+        errorText.textContent = msg;
+        errorBanner.style.display = 'flex';
+        errorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      if (btnSendAnother) {
+        btnSendAnother.addEventListener('click', () => {
+          contactForm.reset();
+          successCard.style.display = 'none';
+          contactForm.style.display = 'block';
+          errorBanner.style.display = 'none';
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

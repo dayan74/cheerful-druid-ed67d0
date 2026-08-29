@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>About TalentForge — Connecting Talent with Opportunity</title>
+  <meta name="description" content="Learn about TalentForge — our mission, core values, and dedicated recruitment team.">
+  <style>
+    :root {
+      --navy: #06284d;
+      --navy2: #0b3764;
+      --orange: #ff6508;
+      --orange2: #ff8a18;
+      --blue: #1467b8;
+      --sky: #eef6ff;
+      --text: #102a4a;
+      --muted: #647a96;
+      --line: #dce7f2;
+      --soft: #f5f9fd;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Figtree', Arial, Helvetica, sans-serif; color: var(--text); line-height: 1.65; background: #fff; }
+    a { text-decoration: none; }
+    .c { width: min(1180px, 92%); margin: auto; }
+
+    /* Hero */
+    .hero { padding: 85px 0 75px; background: linear-gradient(135deg, #f9fcff, #eaf4ff); overflow: hidden; }
+    .grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 65px; align-items: center; }
+    .eyebrow, .label { font-size: 13px; letter-spacing: 2px; font-weight: 800; color: #7188a2; text-transform: uppercase; }
+    .hero h1 { font-size: clamp(42px, 5.2vw, 68px); line-height: 1.08; letter-spacing: -2.5px; color: var(--navy); margin: 15px 0 22px; font-weight: 900; }
+    .orange { color: var(--orange); }
+    .hero p { font-size: 18px; color: var(--muted); max-width: 680px; margin: 0 0 28px; }
+    .buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn { padding: 13px 25px; border-radius: 9px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; transition: .2s; }
+    .primary { background: linear-gradient(135deg, var(--orange), var(--orange2)); color: #fff; box-shadow: 0 10px 25px rgba(255,101,8,0.25); }
+    .primary:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(255,101,8,0.35); }
+    .outline { border: 1px solid var(--navy); color: var(--navy); background: #fff; }
+    .outline:hover { background: var(--navy); color: #fff; }
+    
+    /* Visual Elements */
+    .visual { position: relative; min-height: 410px; }
+    .orb { position: absolute; width: 340px; height: 340px; border-radius: 50%; right: 20px; bottom: 10px; background: #d9eaff; }
+    .orb:after { content: ""; position: absolute; right: -65px; top: 90px; width: 150px; height: 150px; border: 28px solid var(--orange); border-radius: 50%; }
+    .card { position: absolute; background: #fff; border-radius: 18px; box-shadow: 0 18px 50px rgba(8,40,77,0.12); padding: 24px; z-index: 2; }
+    .profile { width: 330px; right: 20px; top: 20px; }
+    .profile .avatar { width: 56px; height: 56px; border-radius: 50%; background: #dbeaff; display: grid; place-items: center; font-size: 25px; }
+    .profile h3 { font-size: 19px; margin: 12px 0 4px; color: var(--navy); }
+    .profile p, .profile small { color: var(--muted); margin: 0; }
+    .tag { display: inline-block; color: var(--orange); background: #fff0e7; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 800; margin-top: 10px; }
+    .check { left: 0; bottom: 60px; display: flex; gap: 12px; align-items: center; }
+    .tick { width: 44px; height: 44px; border-radius: 50%; background: #def8ec; color: #18a96e; display: grid; place-items: center; font-size: 24px; font-weight: 900; }
+    .check strong { display: block; color: var(--navy); font-size: 14px; }
+    .stat { right: 0; bottom: 0; width: 180px; }
+    .bar { height: 8px; border-radius: 10px; background: linear-gradient(90deg, var(--orange), #ffb14b); margin-top: 12px; }
+    
+    /* Sections */
+    .section { padding: 88px 0; }
+    .soft { background: var(--soft); }
+    .two { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: center; }
+    h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.12; letter-spacing: -1.5px; color: var(--navy); margin: 12px 0 18px; font-weight: 800; }
+    .lead { font-size: 18px; color: var(--muted); }
+    .story p { color: var(--muted); margin-bottom: 16px; font-size: 16px; }
+    .quote { background: linear-gradient(135deg, var(--navy), #0b477d); padding: 36px; border-radius: 20px; color: #fff; margin-top: 25px; box-shadow: 0 12px 36px rgba(6,40,77,0.15); }
+    .quote h3 { font-size: 26px; margin: 0 0 10px; font-weight: 800; }
+    .quote p { color: #d7e6f4; margin: 0; }
+    
+    .center { text-align: center; max-width: 760px; margin: 0 auto 45px; }
+    .center p { color: var(--muted); font-size: 17px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .value { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 30px; transition: .2s; }
+    .value:hover { transform: translateY(-6px); box-shadow: 0 18px 45px rgba(8,40,77,0.1); }
+    .icon { width: 56px; height: 56px; border-radius: 15px; background: #e9f3ff; color: var(--blue); display: grid; place-items: center; font-size: 24px; margin-bottom: 18px; }
+    .value:nth-child(2) .icon { background: #fff0e7; color: var(--orange); }
+    .value:nth-child(3) .icon { background: #e8f9f1; color: #18a96e; }
+    .value h3 { margin: 0 0 8px; color: var(--navy); font-size: 20px; }
+    .value p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    
+    .mission { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .mission div { padding: 38px; border-radius: 20px; color: #fff; min-height: 230px; }
+    .mission h3 { font-size: 28px; margin: 0 0 12px; font-weight: 800; }
+    .mission p { color: rgba(255,255,255,0.9); margin: 0; font-size: 16px; }
+    .mission .m1 { background: linear-gradient(135deg, var(--navy), #105486); }
+    .mission .m2 { background: linear-gradient(135deg, #f35d00, #ff8a18); }
+    
+    .numbers { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 40px; }
+    .num { text-align: center; padding: 25px; border-right: 1px solid var(--line); }
+    .num:last-child { border: 0; }
+    .num strong { display: block; font-size: 38px; color: var(--navy); font-weight: 900; }
+    .num span { color: var(--muted); font-size: 14px; font-weight: 600; }
+    
+    /* Contact Box */
+    .contact-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 40px; box-shadow: 0 12px 35px rgba(8,40,77,0.06); }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 30px; text-align: center; }
+    .contact-item { padding: 25px 20px; border-radius: 14px; background: #f8fafc; border: 1px solid #e2e8f0; }
+    .contact-item .c-icon { width: 50px; height: 50px; border-radius: 50%; background: #fff0e7; color: var(--orange); display: grid; place-items: center; font-size: 20px; margin: 0 auto 12px; }
+    .contact-item h4 { margin: 0 0 6px; color: var(--navy); font-size: 16px; font-weight: 700; }
+    .contact-item p { margin: 0; color: var(--muted); font-size: 14px; }
+    .contact-item a { color: var(--orange); font-weight: 700; }
+
+    /* CTA */
+    .cta { background: linear-gradient(90deg, var(--navy), #0a4274); color: #fff; text-align: center; padding: 75px 0; }
+    .cta h2 { color: #fff; }
+    .cta p { color: #cbdbea; max-width: 650px; margin: 0 auto 28px; font-size: 17px; }
+    
+    /* Footer */
+    .footer { background: #041f3c; color: #a9bfd5; padding-top: 58px; }
+    .fg { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.1fr; gap: 40px; padding-bottom: 40px; }
+    .footer h4 { color: #fff; margin: 4px 0 16px; font-size: 16px; font-weight: 700; }
+    .footer p { font-size: 14px; max-width: 340px; line-height: 1.7; }
+    .links { display: flex; flex-direction: column; gap: 9px; }
+    .links a { color: #a9bfd5; font-size: 14px; transition: .2s; }
+    .links a:hover { color: #fff; }
+    .social { display: flex; gap: 8px; margin-top: 18px; }
+    .social a { width: 35px; height: 35px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.1); color: #fff; font-weight: 700; }
+    .social a:hover { background: var(--orange); }
+    .bottom { border-top: 1px solid rgba(255,255,255,0.1); padding: 18px 0; }
+    .bottom-in { display: flex; justify-content: space-between; align-items: center; }
+    .bottom p { margin: 0; font-size: 13px; }
+    .bottom b { color: var(--orange2); font-weight: 700; }
+
+    @media(max-width: 991px) {
+      .nav { display: none; }
+      .mob-btn { display: block; }
+      .grid, .two { grid-template-columns: 1fr; gap: 40px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .fg { grid-template-columns: 1fr 1fr; }
+      .visual { min-height: 380px; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media(max-width: 600px) {
+      .hero { padding: 60px 0; }
+      .hero h1 { font-size: 38px; }
+      .buttons { flex-direction: column; }
+      .btn { width: 100%; }
+      .profile { width: 285px; right: 0; }
+      .cards, .mission, .fg { grid-template-columns: 1fr; }
+      .numbers { grid-template-columns: 1fr 1fr; }
+      .num { border-bottom: 1px solid var(--line); border-right: 0; }
+      .bottom-in { flex-direction: column; text-align: center; gap: 8px; }
+    }
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="wp-content/themes/recrute/assets/css/talentforge-nav.css">
+  <link rel="icon" href="wp-content/uploads/sites/2/2025/11/g865.png" sizes="32x32">
+</head>
+<body>
+
+  <!-- TalentForge Unified Header -->
+  <header class="tf-header" id="tfHeader">
+    <div class="tf-header-inner">
+      <a class="tf-logo-wrap" href="index.html">
+        <div class="tf-mark"><span>TF</span></div>
+        <span class="tf-logo-name">Talent<b>Forge</b></span>
+      </a>
+      <nav class="tf-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About Us</a>
+        <a href="career.html">Careers</a>
+        <a href="submit-cv.html">Submit CV</a>
+        <a href="candidate-portal.html">Admin Portal</a>
+        <a href="contact-us.html">Contact Us</a>
+        <a href="submit-cv.html" class="tf-nav-cta">Apply Now</a>
+      </nav>
+      <button class="tf-mob-btn" onclick="document.getElementById('tfMobileMenu').style.display=document.getElementById('tfMobileMenu').style.display==='block'?'none':'block'" aria-label="Toggle menu">&#9776;</button>
+    </div>
+  </header>
+  <div class="tf-mobile-menu" id="tfMobileMenu">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About Us</a>
+    <a href="career.html">Careers</a>
+    <a href="submit-cv.html" style="color:#ff8a18;font-weight:800;">Submit CV (Candidate Portal)</a>
+    <a href="candidate-portal.html">Admin Portal</a>
+    <a href="contact-us.html">Contact Us</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="c grid">
+      <div>
+        <div class="eyebrow">BUILD TODAY. LEAD TOMORROW.</div>
+        <h1>Where Great Talent<br>Meets <span class="orange">Real Opportunity.</span></h1>
+        <p>TalentForge connects ambitious professionals with forward-thinking companies. We help people discover meaningful careers and help organizations build stronger teams.</p>
+        <div class="buttons">
+          <a class="btn primary" href="career.html#openings">⌕ &nbsp; View Career Openings</a>
+          <a class="btn outline" href="submit-cv.html">📄 &nbsp; Submit Your CV</a>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="orb"></div>
+        <div class="card profile">
+          <div class="avatar">👤</div>
+          <h3>Talent that makes an impact</h3>
+          <p>Skills • Experience • Potential</p>
+          <span class="tag">TalentForge Match</span>
+        </div>
+        <div class="card check">
+          <div class="tick">✓</div>
+          <div><strong>Connection Made!</strong><small>The right opportunity starts here.</small></div>
+        </div>
+        <div class="card stat">
+          <strong style="color:var(--navy);">Career Growth</strong>
+          <small style="color:#647a96;">Forge your next chapter</small>
+          <div class="bar"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section class="section">
+    <div class="c two">
+      <div>
+        <div class="label">ABOUT TALENTFORGE</div>
+        <h2>People First.<br>Opportunity Always.</h2>
+        <p class="lead">We believe recruitment is more than filling a vacancy. It is about creating a connection that can change the future of a person and a business.</p>
+      </div>
+      <div class="story">
+        <p>TalentForge is built around a simple belief: when the right people meet the right opportunities, everyone moves forward.</p>
+        <p>We bring together professionals looking to grow and organizations looking to grow with them. Our approach is focused on understanding people, understanding roles, and creating meaningful matches.</p>
+        <div class="quote">
+          <h3>Forging connections that move people forward.</h3>
+          <p>From the first application to the next career milestone, TalentForge is designed to make the journey clearer, simpler, and more human.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="section soft">
+    <div class="c">
+      <div class="center">
+        <div class="label">WHAT DRIVES US</div>
+        <h2>Our Core Values</h2>
+        <p>The principles behind every connection we make.</p>
+      </div>
+      <div class="cards">
+        <div class="value">
+          <div class="icon">◎</div>
+          <h3>People First</h3>
+          <p>We treat every candidate and employer as a person, not just a profile or vacancy.</p>
+        </div>
+        <div class="value">
+          <div class="icon">◆</div>
+          <h3>Purposeful Matching</h3>
+          <p>We focus on skills, goals, culture, and potential to create stronger connections.</p>
+        </div>
+        <div class="value">
+          <div class="icon">↗</div>
+          <h3>Progress Together</h3>
+          <p>We believe successful recruitment should create long-term value for everyone involved.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="section">
+    <div class="c">
+      <div class="center">
+        <div class="label">OUR DIRECTION</div>
+        <h2>Mission & Vision</h2>
+      </div>
+      <div class="mission">
+        <div class="m1">
+          <h3>Our Mission</h3>
+          <p>To connect talented professionals with meaningful opportunities while helping organizations build capable, motivated, and future-ready teams.</p>
+        </div>
+        <div class="m2">
+          <h3>Our Vision</h3>
+          <p>To become a trusted destination where people discover possibilities, businesses discover talent, and both can grow together.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Pillars -->
+  <section class="section soft">
+    <div class="c center">
+      <div class="label">THE TALENTFORGE DIFFERENCE</div>
+      <h2>Built for Better Connections</h2>
+      <p>We keep the experience focused on what matters: people, opportunities, and progress.</p>
+      <div class="numbers">
+        <div class="num"><strong>01</strong><span>People First</span></div>
+        <div class="num"><strong>02</strong><span>Better Matches</span></div>
+        <div class="num"><strong>03</strong><span>Career Growth</span></div>
+        <div class="num"><strong>04</strong><span>Stronger Teams</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Us Section -->
+  <section class="section" id="contact">
+    <div class="c">
+      <div class="center">
+        <div class="label">GET IN TOUCH</div>
+        <h2>Connect With Our Team</h2>
+        <p>Whether you're exploring your next career leap or expanding your team, we'd love to hear from you.</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-grid">
+          <div class="contact-item">
+            <div class="c-icon">📍</div>
+            <h4>Visit Our Office</h4>
+            <p>8708 Technology Forest Pl Suite 125, The Woodlands, TX</p>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">✉</div>
+            <h4>Email Inquiries</h4>
+            <p><a href="mailto:careers@talentforge.in">careers@talentforge.in</a></p>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">📞</div>
+            <h4>Direct Hotline</h4>
+            <p><a href="tel:+18005550199">+1 (800) 555-0199</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta">
+    <div class="c">
+      <h2>Ready to Forge What's Next?</h2>
+      <p>Whether you're looking for your next opportunity or the next great addition to your team, TalentForge is here to help.</p>
+      <div class="buttons" style="justify-content:center">
+        <a class="btn primary" href="career.html#openings">Find a Career Opportunity →</a>
+        <a class="btn outline" style="background:transparent; color:#fff; border-color:#fff" href="submit-cv.html">Submit Your CV →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="c fg">
+      <div>
+        <a class="logo" href="index.html">
+          <div class="mark"><span>TF</span></div>
+          <span>Talent<b>Forge</b></span>
+        </a>
+        <p style="margin-top:14px;">Connecting talent with opportunity. Building stronger teams for a brighter future.</p>
+        <div class="social">
+          <a href="#">in</a>
+          <a href="#">𝕏</a>
+          <a href="#">f</a>
+        </div>
+      </div>
+      <div>
+        <h4>For Candidates</h4>
+        <div class="links">
+          <a href="career.html#openings">Browse Openings</a>
+          <a href="submit-cv.html">Submit CV / Profile</a>
+          <a href="career.html">Career Opportunities</a>
+        </div>
+      </div>
+      <div>
+        <h4>For Recruiters</h4>
+        <div class="links">
+          <a href="candidate-portal.html">Admin Dashboard</a>
+          <a href="candidate-portal.html">Candidate Management</a>
+          <a href="contact-us.html">Contact Recruitment Team</a>
+        </div>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <div class="links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="career.html">Careers</a>
+          <a href="submit-cv.html">Candidate Portal</a>
+          <a href="contact-us.html">Contact Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="c bottom-in">
+        <p>© 2026 TalentForge. All rights reserved.</p>
+        <p>Jobs. People. Progress. &nbsp;|&nbsp; <b>Forged Together.</b></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>/* mobile menu now uses inline onclick on tf-mob-btn */</script>
+</body></html>
